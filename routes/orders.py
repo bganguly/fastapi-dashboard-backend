@@ -70,8 +70,9 @@ def list_orders(
     params: list = []
 
     if q and q.strip():
-        clauses.append("o.search_text ILIKE %s")
-        params.append(f"%{q.strip()}%")
+        for token in q.strip().split():
+            clauses.append("o.search_text ILIKE %s")
+            params.append(f"%{token}%")
     if status:
         statuses = [s.strip() for s in status.split(",") if s.strip()]
         if statuses:

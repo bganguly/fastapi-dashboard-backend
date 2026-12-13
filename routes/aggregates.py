@@ -63,8 +63,9 @@ def _build_filter_clauses(from_: str, to: str, q, status, regionCode, minTotal, 
     params.extend([from_, to])
 
     if q and q.strip():
-        clauses.append("o.search_text ILIKE %s")
-        params.append(f"%{q.strip()}%")
+        for token in q.strip().split():
+            clauses.append("o.search_text ILIKE %s")
+            params.append(f"%{token}%")
     if status:
         statuses = [s.strip() for s in status.split(",") if s.strip()]
         if statuses:
